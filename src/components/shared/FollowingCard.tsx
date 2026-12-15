@@ -1,3 +1,6 @@
+"use client";
+
+import { useState } from "react";
 import Image from "next/image";
 import img2 from "@/app/assets/20150418_000002467.jpg";
 import img3 from "@/app/assets/651593780abfac438bc371ae_Group 573.webp";
@@ -5,6 +8,8 @@ import { FollowerPointerCard } from "../ui/following-pointer";
 import { Button } from "../ui/button";
 
 export function FollowingPointerDemo() {
+  const [expandedCard, setExpandedCard] = useState<number | null>(null);
+
   return (
     <section className="flex-center py-20 flex-wrap flex-row">
       <div className="w-80 mx-auto ">
@@ -34,11 +39,23 @@ export function FollowingPointerDemo() {
               <h2 className="font-normal my-4 text-sm text-muted-foreground">
                 {blogContent.description}
               </h2>
+              {expandedCard === 1 && (
+                <p className="my-2 text-xs text-muted-foreground">
+                  {blogContent.extraInfo}
+                </p>
+              )}
               <div className="flex flex-row justify-between items-center mt-10">
                 <span className="text-sm text-muted-foreground">
                   {blogContent.date}
                 </span>
-                <Button>Read More</Button>
+                <Button
+                  type="button"
+                  onClick={() =>
+                    setExpandedCard(expandedCard === 1 ? null : 1)
+                  }
+                >
+                  {expandedCard === 1 ? "Show Less" : "Read More"}
+                </Button>
               </div>
             </div>
           </div>
@@ -81,11 +98,23 @@ export function FollowingPointerDemo() {
               <h2 className="font-normal my-4 text-sm text-muted-foreground">
                 {blogContent2.description}
               </h2>
+              {expandedCard === 2 && (
+                <p className="my-2 text-xs text-muted-foreground">
+                  {blogContent2.extraInfo}
+                </p>
+              )}
               <div className="flex flex-row justify-between items-center mt-10">
                 <span className="text-sm text-muted-foreground">
                   {blogContent2.date}
                 </span>
-                <Button>Read More</Button>
+                <Button
+                  type="button"
+                  onClick={() =>
+                    setExpandedCard(expandedCard === 2 ? null : 2)
+                  }
+                >
+                  {expandedCard === 2 ? "Show Less" : "Read More"}
+                </Button>
               </div>
             </div>
           </div>
@@ -102,6 +131,8 @@ const blogContent = {
   title: "Database Design with Prisma and Postgres",
   description:
     "How to create database design with Prisma and Postgres. In this article, we will learn how to create database design with Prisma and Postgres.",
+  extraInfo:
+    "Covers schema modeling, relations, migrations, and indexing best practices for scalable PostgreSQL databases with Prisma ORM.",
   image: img3,
   authorAvatar: "https://picsum.photos/50",
 };
@@ -113,6 +144,8 @@ const blogContent2 = {
   title: "Serverless Functions with Next.js and Firebase",
   description:
     "How to create serverless functions with Next.js and Firebase. In this article, we will learn how to create serverless functions with Next.js and Firebase.",
+  extraInfo:
+    "Explains API routes, Firebase Admin SDK setup, authentication verification, and deploying low-latency serverless endpoints.",
   image: img2,
   authorAvatar: "https://picsum.photos/50",
 };
